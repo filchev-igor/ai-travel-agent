@@ -54,7 +54,6 @@ const HomeScreen = ({ navigation, route }: Props) => {
     onCombinePress,
   } = useHomeScreen();
 
-  // Pre-fill form when coming from edit
   useEffect(() => {
     if (initialData) {
       console.log("[HomeScreen] Pre-filling form with:", initialData);
@@ -86,9 +85,12 @@ const HomeScreen = ({ navigation, route }: Props) => {
           <FlatList
             data={options}
             keyExtractor={(item) => item.value}
-            renderItem={({ item }) => (
+            renderItem={({ item, index }) => (
               <TouchableOpacity
-                style={styles.modalOption}
+                style={[
+                  styles.modalOption,
+                  index === options.length - 1 && styles.modalOptionLast,
+                ]}
                 onPress={() => {
                   onSelect(item.value);
                   onClose();
@@ -115,56 +117,57 @@ const HomeScreen = ({ navigation, route }: Props) => {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.bodyContent}
       >
-        <Text style={styles.subtitle}>
-          Choose details of a trip and the application will combine several
-          variants for you
-        </Text>
+        <View style={styles.centerContent}>
+          <Text style={styles.subtitle}>
+            Choose details of a trip and the application will combine several
+            variants for you
+          </Text>
 
-        <LocationInputs
-          startLocation={startLocation}
-          endLocation={endLocation}
-          onStartChange={setStartLocation}
-          onEndChange={setEndLocation}
-        />
+          <LocationInputs
+            startLocation={startLocation}
+            endLocation={endLocation}
+            onStartChange={setStartLocation}
+            onEndChange={setEndLocation}
+          />
 
-        <DateInputs
-          startDate={startDate}
-          endDate={endDate}
-          onStartDateChange={setStartDate}
-          onEndDateChange={setEndDate}
-          formatDisplayDate={formatDisplayDate}
-        />
+          <DateInputs
+            startDate={startDate}
+            endDate={endDate}
+            onStartDateChange={setStartDate}
+            onEndDateChange={setEndDate}
+            formatDisplayDate={formatDisplayDate}
+          />
 
-        <DropdownInput
-          label="How many people in a group?"
-          placeholder="How many people in a group?"
-          selectedValue={groupSize}
-          onPress={() => setGroupModalVisible(true)}
-          displayText={groupSize ? getGroupLabel(groupSize) : ""}
-        />
+          <DropdownInput
+            label="How many people in a group?"
+            placeholder="How many people in a group?"
+            selectedValue={groupSize}
+            onPress={() => setGroupModalVisible(true)}
+            displayText={groupSize ? getGroupLabel(groupSize) : ""}
+          />
 
-        <DropdownInput
-          label="Select an applicable budget?"
-          placeholder="Select an applicable budget"
-          selectedValue={budget}
-          onPress={() => setBudgetModalVisible(true)}
-          displayText={budget ? getBudgetLabel(budget) : ""}
-        />
+          <DropdownInput
+            label="Select an applicable budget?"
+            placeholder="Select an applicable budget"
+            selectedValue={budget}
+            onPress={() => setBudgetModalVisible(true)}
+            displayText={budget ? getBudgetLabel(budget) : ""}
+          />
 
-        <TouchableOpacity onPress={onCombinePress} activeOpacity={0.8}>
-          <LinearGradient
-            colors={["#FFBABA", "#D000FF"]}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 0 }}
-            style={styles.button}
-          >
-            <Text style={styles.buttonText}>Combine journey</Text>
-            <Search size={16} color="#F2F2ED" />
-          </LinearGradient>
-        </TouchableOpacity>
+          <TouchableOpacity onPress={onCombinePress} activeOpacity={0.8}>
+            <LinearGradient
+              colors={["#FFBABA", "#D000FF"]}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 0 }}
+              style={styles.button}
+            >
+              <Text style={styles.buttonText}>Combine journey</Text>
+              <Search size={16} color="#F2F2ED" />
+            </LinearGradient>
+          </TouchableOpacity>
+        </View>
       </ScrollView>
 
-      {/* Modals */}
       {renderDropdownModal(
         groupModalVisible,
         () => setGroupModalVisible(false),
@@ -192,9 +195,13 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   bodyContent: {
+    flexGrow: 1,
     paddingHorizontal: 25,
-    paddingTop: 10,
     paddingBottom: 30,
+  },
+  centerContent: {
+    flex: 1,
+    justifyContent: "center",
   },
   subtitle: {
     fontFamily: "Inter",
@@ -248,6 +255,9 @@ const styles = StyleSheet.create({
     paddingVertical: 15,
     borderBottomWidth: 1,
     borderBottomColor: "#69425F",
+  },
+  modalOptionLast: {
+    borderBottomWidth: 0,
   },
   modalOptionText: {
     fontFamily: "Inter",

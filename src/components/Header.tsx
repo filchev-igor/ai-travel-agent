@@ -21,7 +21,7 @@ const Header = ({ showBack = false, onBackPress }: Props) => {
         )}
       </View>
 
-      <AppLogo width={132} height={60} />
+      <AppLogo width={88} height={40} />
 
       {/* Avatar removed - just an empty spacer */}
       <View style={styles.rightPlaceholder} />
@@ -37,7 +37,6 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    height: 100,
   },
   leftSection: {
     width: 50,

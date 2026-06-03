@@ -23,9 +23,7 @@ const LoadingScreen = ({ route, navigation }: Props) => {
   const startTimeRef = useRef(Date.now());
   const apiStartTimeRef = useRef(Date.now());
 
-  // Start label rotation immediately with an estimated duration
   useEffect(() => {
-    // Start with estimated duration (30 seconds default)
     let estimatedDuration = 30000;
     let intervalTime = estimatedDuration / LOADING_LABELS.length;
 
@@ -45,7 +43,6 @@ const LoadingScreen = ({ route, navigation }: Props) => {
     };
   }, []);
 
-  // Call API and measure actual time
   useEffect(() => {
     apiStartTimeRef.current = Date.now();
 
@@ -59,19 +56,15 @@ const LoadingScreen = ({ route, navigation }: Props) => {
     });
   }, []);
 
-  // Adjust label interval when actual API duration is known
   useEffect(() => {
     if (apiDuration !== null && labelIntervalRef.current) {
-      // Clear existing interval
       clearInterval(labelIntervalRef.current);
 
-      // Calculate new interval based on actual duration
       const newIntervalTime = apiDuration / LOADING_LABELS.length;
       console.log(
         `[Loader] Adjusting - now ${(apiDuration / 1000).toFixed(1)}s total, ${(newIntervalTime / 1000).toFixed(1)}s per label`,
       );
 
-      // Start new interval with adjusted timing
       labelIntervalRef.current = setInterval(() => {
         setLabelIndex((prev) => {
           const next = (prev + 1) % LOADING_LABELS.length;
@@ -81,7 +74,6 @@ const LoadingScreen = ({ route, navigation }: Props) => {
     }
   }, [apiDuration]);
 
-  // Navigate when variants are received
   useEffect(() => {
     if (variants !== null && apiDuration !== null) {
       const elapsed = Date.now() - startTimeRef.current;
@@ -136,7 +128,7 @@ const styles = StyleSheet.create({
   body: {
     flex: 1,
     paddingHorizontal: 24,
-    paddingTop: 60,
+    justifyContent: "center",
   },
   title: {
     fontFamily: "Inter",
